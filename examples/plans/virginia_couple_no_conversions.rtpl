@@ -1,0 +1,162 @@
+{
+  "profile": {
+    "year": 2026,
+    "filing_status": "mfj",
+    "state": "VA",
+    "people": [
+      {
+        "name": "Jordan",
+        "birth_year": 1961,
+        "life_expectancy": 85,
+        "medicare_part_b": null,
+        "blind": false,
+        "social_security": 0.0,
+        "wages": 0.0,
+        "pension": 0.0,
+        "ira_distributions": 50000.0,
+        "aca_benchmark_premium": 0.0,
+        "aca_plan_premium": 0.0
+      },
+      {
+        "name": "Casey",
+        "birth_year": 1961,
+        "life_expectancy": 92,
+        "medicare_part_b": null,
+        "blind": false,
+        "social_security": 0.0,
+        "wages": 0.0,
+        "pension": 0.0,
+        "ira_distributions": 30000.0,
+        "aca_benchmark_premium": 0.0,
+        "aca_plan_premium": 0.0
+      }
+    ],
+    "household": {
+      "taxable_interest": 200.0,
+      "tax_exempt_interest": 0.0,
+      "qualified_dividends": 2000.0,
+      "nonqualified_dividends": 0.0,
+      "long_term_capital_gains": 1000.0,
+      "short_term_capital_gains": 0.0,
+      "other_ordinary_income": 0.0,
+      "other_investment_income": 0.0,
+      "state_investment_income_adjustment": 0.0,
+      "adjustments": 0.0,
+      "hsa_deduction": 0.0,
+      "itemized_deductions": 0.0,
+      "charitable_cash_gifts": 0.0,
+      "has_taxable_brokerage": true,
+      "aca_marketplace": false,
+      "aca_plan_tier": "silver",
+      "aotc_students": 0,
+      "aotc_expenses_per_student": 4000.0,
+      "llc_expenses": 0.0,
+      "education_last_year": null,
+      "household_size": null
+    },
+    "name": "Virginia couple",
+    "inflation": 0.025,
+    "schema_version": 1
+  },
+  "name": "No conversions",
+  "people": [
+    {
+      "social_security": {
+        "fra_benefit": 36000.0,
+        "claim_age": 70.0,
+        "current_benefit": null,
+        "ssdi": false,
+        "ssdi_end_age": null
+      }
+    },
+    {
+      "social_security": {
+        "fra_benefit": 20000.0,
+        "claim_age": 67.0,
+        "current_benefit": null,
+        "ssdi": false,
+        "ssdi_end_age": null
+      }
+    }
+  ],
+  "accounts": [
+    {
+      "id": "p1_traditional_ira",
+      "kind": "traditional_ira",
+      "owner": 0,
+      "name": "",
+      "balance": 1000000.0,
+      "return_rate": null,
+      "cost_basis": null,
+      "interest_yield": 0.0,
+      "qualified_dividend_yield": 0.0,
+      "nonqualified_dividend_yield": 0.0,
+      "cap_gain_distribution_yield": 0.0,
+      "spouse_sole_beneficiary": true,
+      "inherited_year": null,
+      "original_owner_birth_year": null,
+      "owner_started_rmds": true,
+      "beneficiary": "other",
+      "rmd_taken_year": null,
+      "enabled": true
+    },
+    {
+      "id": "p2_traditional_ira",
+      "kind": "traditional_ira",
+      "owner": 1,
+      "name": "",
+      "balance": 500000.0,
+      "return_rate": null,
+      "cost_basis": null,
+      "interest_yield": 0.0,
+      "qualified_dividend_yield": 0.0,
+      "nonqualified_dividend_yield": 0.0,
+      "cap_gain_distribution_yield": 0.0,
+      "spouse_sole_beneficiary": true,
+      "inherited_year": null,
+      "original_owner_birth_year": null,
+      "owner_started_rmds": true,
+      "beneficiary": "other",
+      "rmd_taken_year": null,
+      "enabled": true
+    },
+    {
+      "id": "taxable_brokerage",
+      "kind": "taxable",
+      "owner": null,
+      "name": "",
+      "balance": 100000.0,
+      "return_rate": null,
+      "cost_basis": 60000.0,
+      "interest_yield": 0.0,
+      "qualified_dividend_yield": 0.02,
+      "nonqualified_dividend_yield": 0.0,
+      "cap_gain_distribution_yield": 0.01,
+      "spouse_sole_beneficiary": true,
+      "inherited_year": null,
+      "original_owner_birth_year": null,
+      "owner_started_rmds": true,
+      "beneficiary": "other",
+      "rmd_taken_year": null,
+      "enabled": true
+    }
+  ],
+  "incomes": [],
+  "rules": [],
+  "assumptions": {
+    "ss_cola": null,
+    "return_rate": 0.06,
+    "cash_return": 0.03,
+    "spending": 85000.0,
+    "survivor_spending_pct": 1.0,
+    "spending_order": [
+      "cash",
+      "taxable",
+      "traditional"
+    ],
+    "prior_magi": {},
+    "health_premium_growth": 0.05
+  },
+  "table_columns": [],
+  "schema_version": 2
+}
