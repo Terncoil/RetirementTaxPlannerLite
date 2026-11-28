@@ -159,30 +159,49 @@ jobs:
           path: ${{ env.ZIP }}
           retention-days: 30
 
-  # Publishes the three zips as GitHub Release v<version>.
+  # Publishes the zips as GitHub Release v<version>, with SHA256SUMS.txt and
+  # a build attestation for each zip (see "Checking a download" in
+  # docs/packaging.md). The notes start with .github/release-notes.md (how
+  # to open an unsigned build) followed by the merged pull requests.
   release:
     if: needs.version.outputs.release == 'true'
     needs: [version, build]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/release-notes.md
+          sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         with:
           path: zips
           merge-multiple: true
+      - name: Checksums
+        working-directory: zips
+        run: |
+          sha256sum *.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Build attestations
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: zips/*.zip
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: v${{ needs.version.outputs.version }}
         run: |
-          # A release already made by hand for this tag just gets the zips.
+          # A release already made by hand for this tag just gets the files.
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$TAG" zips/*.zip --clobber --repo "$GITHUB_REPOSITORY"
+            gh release upload "$TAG" zips/*.zip zips/SHA256SUMS.txt --clobber --repo "$GITHUB_REPOSITORY"
             exit 0
           fi
-          gh release create "$TAG" zips/*.zip \
+          gh release create "$TAG" zips/*.zip zips/SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "RetirementTaxPlannerLite ${TAG#v}" \
+            --notes-file .github/release-notes.md \
             --generate-notes
