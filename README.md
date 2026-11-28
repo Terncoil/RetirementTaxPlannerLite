@@ -64,7 +64,10 @@ For a desktop or Start-menu shortcut with the app icon, run
 `uv run rtpl-shortcut`. To build a stand-alone app for Windows, macOS or
 Linux, see [docs/packaging.md](docs/packaging.md). Ready-made builds are on
 the Releases page for each version, and GitHub builds fresh ones after every
-change to `main`.
+change to `main`. The builds are not code-signed, so Windows and macOS
+warn the first time; each release's notes say how to open it, and
+*Opening a downloaded build* in [docs/packaging.md](docs/packaging.md)
+has the same steps plus how to check a download.
 
 > **The first start is slow.** The first time a downloaded build opens, it
 > can take several times longer than usual before the window appears.

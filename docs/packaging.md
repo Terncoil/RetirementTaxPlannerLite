@@ -130,8 +130,9 @@ people can try it with File > Open. It runs:
 * **Releases happen by themselves when switched on.** When the repository
   variable `AUTO_RELEASE` is `true` and a push to `main` carries a version
   that has no release yet, the workflow also tags that commit `v<version>`
-  and publishes a GitHub Release with the three zips and notes listing the
-  merged pull requests. Releases stay for good, and anyone who can see the
+  and publishes a GitHub Release with the three zips, `SHA256SUMS.txt`, a build
+  attestation for each zip, and notes that start with how to open the
+  builds and then list the merged pull requests. Releases stay for good, and anyone who can see the
   repository can download them. Because every app change raises the version,
   every merged app change then becomes a release.
 * On pull requests that change packaging, app code or the examples, and by hand
@@ -179,20 +180,62 @@ GitHub; the tag must match `__version__`, and the workflow attaches the zips.
 
 ### Opening a downloaded build
 
-The builds are not code-signed, so each OS warns the first time:
+The builds are not code-signed (see *Code signing* below), so Windows and
+macOS warn the first time. Each release's notes repeat these steps; they
+come from `.github/release-notes.md`, so change both together.
 
 * **Windows:** unzip, run `RetirementTaxPlannerLite.exe`. If SmartScreen
   says "Windows protected your PC", click *More info*, then *Run anyway*.
+  To skip the warning, right-click the zip *before* unzipping it, choose
+  *Properties*, tick *Unblock*, and click *OK*.
 * **macOS** (Apple Silicon): unzip, open the `RetirementTaxPlannerLite`
   folder, drag the app to Applications (keep the `examples` folder wherever
-  you like), then
-  right-click it, *Open*, and *Open* again. On recent macOS, if that does
-  not offer *Open*, go to System Settings, Privacy & Security, and click
-  *Open Anyway*.
+  you like), and open it. When macOS says it can't check the app, click
+  *Done*, go to System Settings, Privacy & Security, scroll down, click
+  *Open Anyway*, and confirm with your password. You do this once per
+  version. Right-click, *Open* no longer skips the check on macOS 15 and
+  later. If macOS instead says the app "is damaged", run
+  `xattr -cr /Applications/RetirementTaxPlannerLite.app` in Terminal and
+  open it again.
 * **Linux** (x86-64): unzip and run
   `RetirementTaxPlannerLite/RetirementTaxPlannerLite`.
 
 On every OS the sample files are in `RetirementTaxPlannerLite/examples`.
+
+### Checking a download
+
+Each release carries `SHA256SUMS.txt`, and each zip has a GitHub build
+attestation: a signed record, kept by GitHub, that the file was built from
+this repository by the *build apps* workflow, at a given commit. Neither
+needs a paid certificate.
+
+* **Checksum:** compare the zip's SHA-256 with its line in
+  `SHA256SUMS.txt`.
+  * Windows (PowerShell): `Get-FileHash RetirementTaxPlannerLite-<version>-Windows.zip`
+  * macOS: `shasum -a 256 RetirementTaxPlannerLite-<version>-macOS.zip`
+  * Linux: `sha256sum -c --ignore-missing SHA256SUMS.txt` in the download folder
+* **Attestation:** with the [GitHub CLI](https://cli.github.com/), run
+  `gh attestation verify <zip> --repo Terncoil/RetirementTaxPlannerLite`.
+  The repository's Actions tab, *Attestations*, lists them too.
+
+The checksum shows the file arrived intact; the attestation also shows
+where it came from. Builds from the Actions tab (not releases) have
+neither.
+
+### Code signing
+
+Not done, on purpose for now (issue #16). The free option for open source
+projects (SignPath Foundation) wants older, better-known projects, and
+the paid ones show the publisher's legal name. In short:
+
+| Option | Cost | Notes |
+| --- | --- | --- |
+| Azure Artifact Signing | about $10 a month | Individuals in the US and Canada only; official GitHub Action; signatures stay valid after cancelling |
+| Certum Open Source (cloud) | about €49 a year | Non-commercial software only; each signing session needs a code from a phone app, so it suits signing by hand better than CI |
+| Apple Developer ID + notarization | $99 a year | Removes the macOS warning; works in CI with Apple's `notarytool` |
+
+Even signed, a new Windows build can show SmartScreen until it has enough
+downloads. Signing mainly replaces "Unknown publisher" with a name.
 
 Next steps not done yet: an Intel Mac build, a Windows installer (for example Inno Setup,
 which would also make the Start-menu shortcut), macOS code signing and
