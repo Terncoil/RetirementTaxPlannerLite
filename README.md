@@ -107,6 +107,11 @@ a time. **File > Open** opens either kind of file. **File > Save** and
 too), otherwise the profile; **Save Profile As** saves just the profile.
 New, Open, New Plan from Profile and Exit ask first about unsaved changes.
 
+`examples/plans/virginia_couple_no_conversions.rtpl` and
+`virginia_couple_with_conversions.rtpl` are the same Virginia couple, with a
+small brokerage account, saved without and with a Roth conversion strategy:
+open each to compare the charts and the lifetime tax.
+
 Profiles and plans are saved as `.rtpl` files. Files saved as `.json` by
 earlier versions still open, and their first **Save As** offers the
 `.rtpl` name. Double-clicking a `.rtpl` file opens it in the app once the

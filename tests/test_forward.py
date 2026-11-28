@@ -1056,3 +1056,20 @@ def test_charitable_gifts_carry_into_each_plan_year(lib):
     res = run_plan(plan, lib)
     assert all(yr.tax.charitable_deduction > 0 for yr in res.years)
     assert all(yr.tax.charitable_deduction <= 1_000 for yr in res.years)
+
+
+def test_virginia_couple_examples_compare_with_and_without_conversions(lib):
+    """The walkthrough's two example plans: the same Virginia couple, with
+    spending covered every year, state tax and capital gains in the
+    results, and lower lifetime tax with the Roth conversion strategy."""
+    totals = {}
+    for name in ("no", "with"):
+        plan = Plan.load(Path(f"examples/plans/virginia_couple_{name}_conversions.rtpl"))
+        assert plan.profile.state == "VA"
+        res = run_plan(plan, lib)
+        assert all(y.shortfall == 0 for y in res.years)
+        assert any(y.tax.state_tax > 0 for y in res.years)
+        assert any(y.tax.capital_gains_tax > 0 or y.tax.net_ltcg > 0 for y in res.years)
+        totals[name] = sum(y.tax.total_tax for y in res.years)
+        assert bool(plan.rules) == (name == "with")
+    assert totals["with"] < totals["no"]
