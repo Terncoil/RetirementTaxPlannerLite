@@ -480,3 +480,22 @@ def test_graph_options_panel_toggles(win):
     was = win.panels.is_open(win.options_panel)
     win.options_action.trigger()
     assert win.panels.is_open(win.options_panel) != was
+
+
+def test_ampersand_in_description_and_total_labels(win):
+    """An "&" in a year's description shows as itself, not as a shortcut
+    marker, and subtotal rows keep the capitals of acronyms."""
+    eq = sample()
+    ty = eq.years[0]
+    ty.description = "Jordan & Casey"
+    ty.sources += [
+        IncomeSource("IRA - Alex", "ira", person=0, entries=[Entry(dt.date(2026, 2, 1), "5000")]),
+        IncomeSource("IRA - Sam", "ira", person=1, entries=[Entry(dt.date(2026, 2, 1), "3000")]),
+        IncomeSource("Bank", "taxable_interest", entries=[Entry(dt.date(2026, 2, 1), "10")]),
+        IncomeSource("CDs", "taxable_interest", entries=[Entry(dt.date(2026, 2, 1), "20")]),
+    ]
+    win.load(eq, None)
+    assert win.years.tabText(0) == "2026 · Jordan && Casey"  # shown as one "&"
+    labels = [label for label, _ in row_list(win)]
+    assert "Total IRA distribution" in labels
+    assert "Total taxable interest" in labels

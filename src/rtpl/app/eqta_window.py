@@ -367,7 +367,7 @@ class EqtaWindow(QMainWindow):
         for ty in self.eq.years:
             page = YearPage()
             page.currentChanged.connect(self._subtab_changed)
-            self.years.addTab(page, ty.title)
+            self.years.addTab(page, ty.title.replace("&", "&&"))  # "&" would mark a shortcut
         if select is not None and select in self.eq.years:
             self.years.setCurrentIndex(self.eq.years.index(select))
         self.years.blockSignals(False)

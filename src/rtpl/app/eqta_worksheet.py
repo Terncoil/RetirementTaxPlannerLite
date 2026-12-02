@@ -66,6 +66,15 @@ def column_titles(ws: Worksheet) -> list[str]:
     return [f"YTD {d:%b} {d.day}" for d in ws.period_ends] + ["Plan"]
 
 
+def _in_sentence(label: str) -> str:
+    """A group label as it reads mid-sentence: "IRA distribution" and
+    "Social Security" keep their capitals, "Taxable interest" does not."""
+    first = label.split(" ", 1)[0]
+    if first.isupper() or label == "Social Security":
+        return label
+    return label[0].lower() + label[1:]
+
+
 def worksheet_lines(ws: Worksheet) -> tuple[list[Line], list[str]]:
     """The worksheet's rows and its footnotes."""
     ty = ws.ty
@@ -94,7 +103,7 @@ def worksheet_lines(ws: Worksheet) -> tuple[list[Line], list[str]]:
                 name = f"{name} (estimated, {share:.0%})"
             row(f"  {name}", values, tip=textwrap.fill(s.notes, TIP_WIDTH) if s.notes else "")
         if len(members) > 1:
-            row(f"Total {label.lower()}", sub, "subtotal")
+            row(f"Total {_in_sentence(label)}", sub, "subtotal")
     if not ty.sources:
         lines.append(Line("No income sources yet: Add one in the Inputs panel.", [""] * COLUMN_COUNT, "info"))
 
